@@ -1,0 +1,33 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[] h = Array.ConvertAll(Console.ReadLine().Split(), int.Parse);
+        int target = int.Parse(Console.ReadLine());
+        Console.WriteLine(MinMeetingsToTarget(h, target));
+    }
+
+    static int MinMeetingsToTarget(int[] h, int target)
+    {
+        long red = h[0], green = h[1], black = h[2];
+        // перевірка 0 або -1
+        int notZero = (red > 0 ? 1 : 0) + (green > 0 ? 1 : 0) + (black > 0 ? 1 : 0);
+        if (notZero == 1)
+        {
+            int only = (red > 0 ? 0 : (green > 0 ? 1 : 2));
+            return only == target ? 0 : -1;
+        }
+
+        long a = h[(target + 1) % 3];
+        long b = h[(target + 2) % 3];
+
+        long diff = a - b;
+        if (((diff % 3) + 3) % 3 != 0) return -1;
+
+        long ans = Math.Max(a, b);
+        if (ans > int.MaxValue) return -1;
+        return (int)ans;
+    }
+}
